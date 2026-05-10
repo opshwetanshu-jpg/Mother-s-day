@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen | Rani Mom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #c5a059;
+            --rose: #f8e1e1;
+            --dark-pink: #b35d64;
+            --text: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: #fffcfc; color: var(--text); overflow-x: hidden; }
+
+        .page {
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 25px;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+        .active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; filter: blur(8px); transform: translateY(10px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+
+        h1, h2 { font-family: 'Playfair Display', serif; }
+        .script { font-family: 'Dancing Script', cursive; color: var(--dark-pink); }
+        .luxury-sub { font-size: 0.8rem; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+
+        .btn-gold {
+            background: var(--gold);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 2px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2);
+        }
+        .btn-gold:hover { background: #b08d4a; letter-spacing: 4px; }
+
+        /* Superpower Cards */
+        .card-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 30px; }
+        .lux-card { background: white; padding: 40px 20px; width: 300px; border: 1px solid #eee; position: relative; }
+        .lux-card::after { content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border: 1px solid var(--rose); z-index: -1; }
+
+        /* Coupons */
+        .coupon-box { border: 2px dashed var(--gold); padding: 20px; margin: 10px; width: 280px; background: white; border-radius: 12px; cursor: pointer; transition: 0.3s; }
+        .coupon-box:hover { transform: rotate(-2deg); background: var(--rose); }
+
+        /* Gallery Frames (6 Photos Layout) */
+        #gift-icon { font-size: 100px; cursor: pointer; transition: 0.5s; filter: grayscale(0.5); }
+        .frame-grid { display: none; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .mom-frame { 
+            width: 140px; height: 140px; 
+            background: #eee; border: 5px solid white; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .mom-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Certificate */
+        .cert-border { border: 15px double var(--gold); padding: 40px; background: white; max-width: 600px; width: 100%; }
+
+        /* Letter */
+        .paper { background: white; padding: 50px 30px; max-width: 600px; line-height: 2; text-align: left; box-shadow: 0 10px 40px rgba(0,0,0,0.03); position: relative; }
+        .paper::before { content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <section id="page1" class="page active">
+        <p class="luxury-sub">DEDICATED TO THE QUEEN</p>
+        <h1 style="font-size: 3.5rem;">Happy <span class="script">Mother's Day</span></h1>
+        <div style="width: 50px; height: 2px; background: var(--gold); margin: 20px auto;"></div>
+        <p style="font-style: italic; opacity: 0.7;">Rani Mom, you are truly a blessing in our lives.</p>
+        <button class="btn-gold" onclick="startExperience()">ENTER HER WORLD</button>
+    </section>
+
+    <section id="page2" class="page">
+        <p class="luxury-sub">STRENGTH AND LOVE</p>
+        <h1 class="script" style="font-size: 3rem;">Her Infinite Grace</h1>
+        <div class="card-row">
+            <div class="lux-card">
+                <i data-lucide="sun" style="color: var(--gold); margin-bottom: 15px;"></i>
+                <h3>Unmatched Patience</h3>
+                <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">Har mushkil pal mein aapki mamta humein rasta dikhati hai.</p>
+            </div>
+            <div class="lux-card">
+                <i data-lucide="heart-handshake" style="color: var(--gold); margin-bottom: 15px;"></i>
+                <h3>Silent Sacrifice</h3>
+                <p style="font-size: 0.9rem; margin-top: 10px; opacity: 0.7;">Aapki har dua mein humari khushi shamil hoti hai.</p>
+            </div>
+        </div>
+        <button class="btn-gold" onclick="nextPage(3)">A SPECIAL TREAT FOR YOU</button>
+    </section>
+
+    <section id="page3" class="page">
+        <p class="luxury-sub">FOR RANI MOM</p>
+        <h1 class="script" style="font-size: 3rem;">Mom's Gift Vouchers</h1>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; margin-top: 20px;">
+            <div class="coupon-box" onclick="alert('Redeemed! Mom, today is your day to relax!')">
+                <h4 style="color: var(--gold);">🛋️ 24H RELAXATION</h4>
+                <p style="font-size: 0.7rem;">No housework, just peace and love.</p>
+            </div>
+            <div class="coupon-box" onclick="alert('Redeemed! Get ready for a royal dinner!')">
+                <h4 style="color: var(--gold);">🍽️ ROYAL DINNER</h4>
+                <p style="font-size: 0.7rem;">Celebrate with your favorite meal tonight!</p>
+            </div>
+        </div>
+        <button class="btn-gold" onclick="nextPage(4)">UNBOX THE MEMORIES</button>
+    </section>
+
+    <section id="page4" class="page">
+        <p class="luxury-sub">CAPTURED MOMENTS</p>
+        <h1 class="script" style="font-size: 3rem; margin-bottom: 30px;">Beautiful Rani Mom</h1>
+        <div id="gift-icon" onclick="openGallery()">🎁</div>
+        <div id="gallery" class="frame-grid">
+            <div class="mom-frame"><img src="rani1.jpg"></div>
+            <div class="mom-frame"><img src="rani2.jpg"></div>
+            <div class="mom-frame"><img src="rani3.jpg"></div>
+            <div class="mom-frame"><img src="rani4.jpg"></div>
+            <div class="mom-frame"><img src="rani5.jpg"></div>
+            <div class="mom-frame"><img src="rani6.jpg"></div>
+        </div>
+        <button id="next-btn" class="btn-gold" style="display:none;" onclick="nextPage(5)">A ROYAL RECOGNITION</button>
+    </section>
+
+    <section id="page5" class="page">
+        <div class="cert-border">
+            <p class="luxury-sub">OFFICIAL DECLARATION</p>
+            <h2 style="letter-spacing: 5px; margin: 20px 0;">CERTIFICATE OF LOVE</h2>
+            <p>This is to certify that</p>
+            <h1 class="script" style="font-size: 4.5rem; color: var(--gold); margin: 20px 0;">Rani Mom</h1>
+            <p>has been awarded the title of</p>
+            <h3 style="margin-top: 10px;">WORLD'S GREATEST MOTHER</h3>
+            <div style="margin-top: 30px; font-size: 0.8rem; border-top: 1px solid #ddd; display: inline-block; padding-top: 10px;">
+                SIGNED WITH ETERNAL LOVE & RESPECT
+            </div>
+        </div>
+        <button class="btn-gold" onclick="nextPage(6)">THE HEARTFELT LETTER</button>
+    </section>
+
+    <section id="page6" class="page">
+        <div class="paper">
+            <h2 class="script" style="font-size: 2.5rem; color: var(--gold);">Pyaari Maa (Rani),</h2>
+            <p style="margin-top: 20px;">
+                Maa, aap wo shakti hain jo humare ghar ko jannat banati hain. Aapki mamta, aapka sabr aur aapka pyaar... ye sab mere liye sabse badi daulat hai. 
+                <br><br>
+                Aapne humesha humari har khushi ka khayal rakha aur humari har mushkil ko apna bana liya. Main bhale hi kitni bhi badi ho jaon, par aapki goud mein jo sukoon hai wo kahin aur nahi mil sakta.
+                <br><br>
+                Shukriya Maa, har kadam par mera sath dene ke liye aur mujhe ek achha insaan banane ke liye. Aap duniya ki sabse pyari Maa ho.
+                <br><br>
+                <b>Happy Mother's Day, Rani Mom!</b>
+            </p>
+            <p style="text-align: right; margin-top: 30px; font-weight: bold;">- Aapki Beti</p>
+        </div>
+        <button class="btn-gold" onclick="nextPage(7)">THE FINALE</button>
+    </section>
+
+    <section id="page7" class="page" style="background: #111; color: white;">
+        <p class="luxury-sub" style="color: var(--gold);">KINGDOM OF LOVE</p>
+        <h1 style="font-size: 4rem;">Happy</h1>
+        <h1 class="script" style="font-size: 5rem; color: var(--gold);">Mother's Day</h1>
+        <p style="margin-top: 20px; letter-spacing: 4px; opacity: 0.5;">RANI MOM | 2026</p>
+        <i data-lucide="crown" style="margin-top: 40px; color: var(--gold); width: 40px; height: 40px;"></i>
+    </section>
+
+    <script>
+        lucide.createIcons();
+        function startExperience() {
+            document.getElementById('bg-music').play().catch(e => console.log("Music play blocked"));
+            nextPage(2);
+        }
+        function nextPage(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + n).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+        function openGallery() {
+            const gift = document.getElementById('gift-icon');
+            const gallery = document.getElementById('gallery');
+            const btn = document.getElementById('next-btn');
+            gift.style.opacity = "0";
+            setTimeout(() => {
+                gift.style.display = "none";
+                gallery.style.display = "grid";
+                btn.style.display = "inline-block";
+            }, 600);
+        }
+    </script>
+</body>
+</html>
